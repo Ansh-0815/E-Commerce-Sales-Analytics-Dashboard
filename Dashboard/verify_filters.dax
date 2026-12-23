@@ -1,0 +1,80 @@
+EVALUATE
+UNION(
+    ROW(
+        "Selection", "All",
+        "Orders", [Orders],
+        "Customers", [Customers],
+        "Revenue", [Revenue],
+        "Revenue Orders", [Revenue Orders],
+        "Average Order Value", [Average Order Value],
+        "Items", [Order Items Count],
+        "Delivery Rate", [Delivery Success Rate]
+    ),
+    CALCULATETABLE(
+        ROW(
+            "Selection", "AL",
+            "Orders", [Orders],
+            "Customers", [Customers],
+            "Revenue", [Revenue],
+            "Revenue Orders", [Revenue Orders],
+            "Average Order Value", [Average Order Value],
+            "Items", [Order Items Count],
+            "Delivery Rate", [Delivery Success Rate]
+        ),
+        TREATAS({"AL"}, olist_customers_dataset[customer_state])
+    ),
+    CALCULATETABLE(
+        ROW(
+            "Selection", "credit_card",
+            "Orders", [Orders],
+            "Customers", [Customers],
+            "Revenue", [Revenue],
+            "Revenue Orders", [Revenue Orders],
+            "Average Order Value", [Average Order Value],
+            "Items", [Order Items Count],
+            "Delivery Rate", [Delivery Success Rate]
+        ),
+        TREATAS({"credit_card"}, olist_order_payments_dataset[payment_type])
+    ),
+    CALCULATETABLE(
+        ROW(
+            "Selection", "canceled",
+            "Orders", [Orders],
+            "Customers", [Customers],
+            "Revenue", [Revenue],
+            "Revenue Orders", [Revenue Orders],
+            "Average Order Value", [Average Order Value],
+            "Items", [Order Items Count],
+            "Delivery Rate", [Delivery Success Rate]
+        ),
+        TREATAS({"canceled"}, olist_orders_dataset[order_status])
+    ),
+    CALCULATETABLE(
+        ROW(
+            "Selection", "health_beauty",
+            "Orders", [Orders],
+            "Customers", [Customers],
+            "Revenue", [Revenue],
+            "Revenue Orders", [Revenue Orders],
+            "Average Order Value", [Average Order Value],
+            "Items", [Order Items Count],
+            "Delivery Rate", [Delivery Success Rate]
+        ),
+        TREATAS({"health_beauty"}, product_category_name_translation[product_category_name_english])
+    ),
+    CALCULATETABLE(
+        ROW(
+            "Selection", "SP + credit_card + delivered",
+            "Orders", [Orders],
+            "Customers", [Customers],
+            "Revenue", [Revenue],
+            "Revenue Orders", [Revenue Orders],
+            "Average Order Value", [Average Order Value],
+            "Items", [Order Items Count],
+            "Delivery Rate", [Delivery Success Rate]
+        ),
+        TREATAS({"SP"}, olist_customers_dataset[customer_state]),
+        TREATAS({"credit_card"}, olist_order_payments_dataset[payment_type]),
+        TREATAS({"delivered"}, olist_orders_dataset[order_status])
+    )
+)

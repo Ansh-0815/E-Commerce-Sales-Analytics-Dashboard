@@ -4,18 +4,18 @@
 
 ### Revenue Performance
 
-* The business generated approximately **R$13.59M** in total revenue from nearly **99K orders**.
+* The business generated approximately **R$13.45M** in product revenue from **97.9K revenue-bearing orders** after excluding canceled and unavailable orders.
 * Revenue showed a strong upward trend throughout most of the analyzed period, indicating consistent business growth.
-* The final period experienced a noticeable decline, which may be due to incomplete data collection or seasonal fluctuations.
+* The reporting period runs from January 2017 to August 2018, omitting the sparse 2016 launch period and the 20 orders recorded in September and October 2018.
 
 ### Customer Activity
 
-* The platform served over **96K unique customers**, demonstrating a broad customer base.
-* Average Order Value (AOV) remained around **R$136**, indicating stable customer spending behavior.
+* The platform served approximately **95.8K unique customers**, demonstrating a broad customer base.
+* Average product revenue per revenue-bearing order was **R$137.37**.
 
 ### Delivery Performance
 
-* More than **97% of orders were successfully delivered**, reflecting strong operational efficiency and customer fulfillment performance.
+* **97.09% of orders were successfully delivered** during the reporting period.
 * Failed, canceled, and unavailable orders represented only a small fraction of total transactions.
 
 ### Payment Trends

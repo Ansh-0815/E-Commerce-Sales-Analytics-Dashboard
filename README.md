@@ -1,7 +1,7 @@
 # Olist E-Commerce Sales Analytics Dashboard
 ### End-to-End SQL + MySQL + Power BI Analytics Pipeline
 
-An end-to-end business analytics project built using the **Olist Brazilian E-Commerce Dataset**. This project demonstrates a complete analytics pipeline by importing raw CSV files into **MySQL**, performing data cleaning and business analysis using **SQL**, and building an interactive **Power BI dashboard** connected directly to the cleaned MySQL tables through **ODBC**.
+An end-to-end business analytics project built using the **Olist Brazilian E-Commerce Dataset**. The project includes a **MySQL** data preparation and analysis pipeline and an interactive **Power BI dashboard** with an embedded data model.
 
 The objective of this project is to transform raw transactional data into actionable business insights covering sales performance, customer behavior, product performance, payment trends, and operational efficiency.
 
@@ -68,7 +68,7 @@ Dataset Size:
           Interactive Business Dashboard
 ```
 
-Unlike the initial version of this project, the dashboard is now connected directly to **MySQL** instead of importing CSV files into Power BI, creating a true end-to-end SQL analytics pipeline.
+The SQL pipeline prepares six reporting views for a MySQL connection through ODBC, preserving the Power BI model's existing table and column names. The read-only `Olist_MySQL` ODBC data source connects Power BI to those views.
 
 ---
 
@@ -95,12 +95,13 @@ The data was cleaned and validated inside **MySQL** before visualization.
 - Validated row counts and relationships
 - Integrated Product Category Translation table
 - Converted Portuguese category names into English
-- Removed incomplete September 2018 reporting period
+- Restricted reporting to January 2017 through August 2018, excluding the sparse 2016 launch period and the incomplete September and October 2018 records
 - Built cleaned reporting tables:
   - `clean_order_items`
   - `clean_products`
 - Validated KPIs using SQL before dashboard development
-- Connected Power BI directly to MySQL using ODBC
+- Exposed six model-compatible reporting views to Power BI through ODBC
+- Used a read-only reporting account for dashboard refresh
 
 ---
 
@@ -139,7 +140,15 @@ The analytical workflow was performed in MySQL before visualization.
 
 # Power BI Dashboard
 
-The report consists of three interactive dashboard pages.
+Open the redesigned [Power BI report](Dashboard/Olist_dashboard.pbix) to explore three interactive pages. The report uses a consistent 1600 x 900 canvas, a shared navigation menu, metric-colored KPI cards, a navy and teal palette with chart-specific accents, and a dedicated filter row.
+
+- **Overview:** Filter by state, payment method, order status, or product category.
+- **Customer Analysis:** Filter by state, order status, or category and compare the top eight states and cities.
+- **Product Analysis:** Filter by state, order status, or category and compare the top eight product categories across the relevant metrics.
+- Select a chart category to explore related visuals on the same page.
+- Use the filter's eraser or clear selection control to return to all values.
+
+The reusable [Olist Power BI theme](Dashboard/Olist_Theme.json) supports consistent formatting.
 
 ---
 
@@ -186,14 +195,14 @@ Analyzes customer distribution and regional performance.
 
 ## 3. Product Analysis
 
-Analyzes product category performance and profitability.
+Analyzes product category performance, order volume, and freight costs.
 
 ### KPIs
 
 - Total Categories
 - Top Category Revenue
 - Order Items Count
-- Category Average Order Value
+- Top Category Orders
 
 ### Visualizations
 
@@ -208,12 +217,15 @@ Analyzes product category performance and profitability.
 
 | KPI | Value |
 |------|-------:|
-| Revenue | **R$13.59M** |
-| Orders | **99.4K** |
-| Customers | **96.1K** |
-| Order Items | **112K** |
-| Delivery Success Rate | **97.02%** |
-| Average Order Value | **R$136.68** |
+| Revenue | **R$13.45M** |
+| Orders | **99.1K** |
+| Customers | **95.8K** |
+| Revenue-bearing orders | **97.9K** |
+| Order Items | **111.8K** |
+| Delivery Success Rate | **97.09%** |
+| Average Order Value | **R$137.37** |
+
+All reporting metrics use orders purchased from January 1, 2017 through August 31, 2018. Revenue, order items and average order value also exclude canceled and unavailable orders. Total orders and delivery success rate use all statuses within the reporting period. The payment chart measures payment value, which includes freight and reflects payment records.
 
 ---
 
@@ -221,8 +233,8 @@ Analyzes product category performance and profitability.
 
 ## Executive Overview
 
-- Generated **R$13.59M** revenue across nearly **100K orders**.
-- Maintained a **97.02% delivery success rate**, indicating strong operational performance.
+- Generated **R$13.45M** in product revenue across approximately **97.9K revenue-bearing orders**.
+- Maintained a **97.09% delivery success rate**, indicating strong operational performance.
 - Credit card payments accounted for the majority of transactions.
 - Revenue demonstrated consistent growth throughout the reporting period.
 
@@ -248,6 +260,8 @@ Analyzes product category performance and profitability.
 
 # Dashboard Preview
 
+Actual screenshots of the refreshed Power BI report for January 2017 through August 2018.
+
 ## Executive Overview
 
 ![Executive Overview](Dashboard/Overview.png)
@@ -269,26 +283,24 @@ Analyzes product category performance and profitability.
 # Repository Structure
 
 ```text
-olist-ecommerce-analysis/
-│
-├── README.md
-│
-├── sql/
-│   └── olist_analysis.sql
-│
-├── dashboard/
-│   └── Olist_dashboard.pbix
-│
-├── docs/
-│   └── Insights.md
-│
-├── images/
-│   ├── Overview.png
-│   ├── Customer_Analysis.png
-│   └── Product_Analysis.png
-│
-└── Dataset/
-    └── dataset_link.txt
+E-Commerce-Sales-Analytics-Dashboard/
+  README.md
+  SQL/
+    olist_analysis.sql
+    setup_local_mysql.ps1
+    verify_filter_cases.sql
+  Dashboard/
+    Overview.png
+    Customer_Analysis.png
+    Product_Analysis.png
+    Olist_dashboard.pbix
+    Olist_Theme.json
+    PowerQuery/
+    verify_filters.dax
+  Insights/
+    Business_Insights.md
+  Dataset/
+    Dataset_link.txt
 ```
 
 ---
@@ -297,30 +309,32 @@ olist-ecommerce-analysis/
 
 ## 1. SQL
 
-Import the dataset into MySQL and execute:
+Download the six source CSVs from the [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and place them in `Dataset/raw/`. This directory is excluded from version control.
 
-```sql
-SOURCE sql/olist_analysis.sql;
+Install MySQL Server 8.4 and the 64-bit MySQL Connector/ODBC. On Windows, run the project setup from the repository root:
+
+```powershell
+pwsh -File SQL/setup_local_mysql.ps1
 ```
+
+The setup initializes a project-local MySQL instance on port 3307, loads the CSVs, builds the SQL reporting views, creates a read-only account, and registers the `Olist_MySQL` user DSN. Re-run it after updates to the CSV files. The generated database files and credentials reside in the ignored `.local/` directory.
+
+If you already have MySQL running, enable local file imports for your project server and run `SQL/olist_analysis.sql` from the repository root using the MySQL client with `--local-infile=1`. Configure the 64-bit user DSN named `Olist_MySQL` for that database.
 
 ---
 
 ## 2. Power BI
 
-1. Install **MySQL ODBC Driver**.
-2. Create an ODBC DSN named:
+1. Start the project-local MySQL database using the setup script.
+2. Open `Dashboard/Olist_dashboard.pbix` in Power BI Desktop.
+3. Select **Refresh** and authenticate to `dsn=Olist_MySQL` using the `olist_reader` database account. The setup stores its local password in `.local/mysql-reader.cnf`.
+4. Explore the report using the filter controls and page navigation.
 
-```text
-Olist_MySQL
-```
+The M expressions in `Dashboard/PowerQuery/` reproduce the six Power BI table sources. They can also be used in Advanced Editor if you need to reconnect a copy of the report.
 
-3. Open:
+## Validation
 
-```text
-dashboard/Olist_dashboard.pbix
-```
-
-4. Refresh the dataset.
+`SQL/verify_filter_cases.sql` and `Dashboard/verify_filters.dax` compare seven measures for six selections: all data, state, payment type, order status, product category, and combined state/payment/status. The reporting period, revenue exclusions and average order value definitions are shared between the SQL pipeline and Power BI model.
 
 ---
 

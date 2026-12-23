@@ -1,0 +1,88 @@
+{
+  "name": "Olist Sales Analytics",
+  "dataColors": [
+    "#087E8B",
+    "#E5A23B",
+    "#5A62C9",
+    "#2C8BC4",
+    "#D45264",
+    "#24916A",
+    "#667C98",
+    "#9766C7"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#143346",
+  "tableAccent": "#087E8B",
+  "good": "#24916A",
+  "neutral": "#E5A23B",
+  "bad": "#D45264",
+  "maximum": "#087E8B",
+  "center": "#62C4C7",
+  "minimum": "#E9F7F6",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#143346"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#143346"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#143346"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#506879"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#D5E3E6" } },
+            "radius": 12
+          }
+        ],
+        "dropShadow": [{ "show": false }],
+        "background": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ],
+        "valueAxis": [
+          {
+            "showAxisTitle": false,
+            "gridlineColor": { "solid": { "color": "#DDE8EC" } }
+          }
+        ],
+        "categoryAxis": [{ "showAxisTitle": false }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#EDF4F5" } },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "textbox": {
+      "*": { "border": [{ "show": false }], "background": [{ "show": false }] }
+    },
+    "actionButton": {
+      "*": { "border": [{ "show": false }], "background": [{ "show": false }] }
+    }
+  }
+}
